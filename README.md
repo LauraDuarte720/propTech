@@ -28,6 +28,59 @@ Open [http://localhost:8080](http://localhost:8080). The app automatically loads
 
 These accounts are intended for the local demo.
 
+## Main features
+
+| Workflow | What the system does |
+| --- | --- |
+| Listing management | Administrators publish listings, assign agents, and track changes to property details and prices. The action history lets them undo eligible changes. |
+| Property discovery | Clients browse listings by city, property type, price, and other criteria. They can save favorites and see recommendations based on their preferences and previous interactions. |
+| Visits and support | Agents can confirm, reschedule, cancel, or attend visits and handle client support requests. The system checks scheduling conflicts and keeps a history of appointments. |
+| Sales and rentals | Agents track transactions from creation to closure. Closing a sale or rental updates the property's status, and its commission counts toward the agent's total earnings. |
+| Reports and alerts | Administrators can compare visits, price ranges, and closings. Alert rules flag patterns such as repeated visits without a closing, frequent price changes, or an overloaded agent. |
+| Geographic analysis | The system tracks how client interest moves between areas and summarizes patterns at the city and zone levels. Agents can also identify potential clients for their assigned listings. |
+
+## Architecture
+
+PropTech runs as one Spring Boot application. It serves the browser pages and exposes the REST endpoints they call. Spring MVC controllers handle HTTP requests, services apply the business rules, and repositories access the domain objects and indexes held in memory. Mappers translate between domain objects and the data transfer objects (DTOs) returned as JSON.
+
+### Frontend and backend responsibilities
+
+| Browser interface · HTML, CSS, and JavaScript | Backend · Java and Spring Boot |
+| --- | --- |
+| Collects login details, keeps the returned user in browser session storage, and opens the dashboard for that role. | Checks credentials against the configured administrator and the agent and client records, then returns the user's role. |
+| Displays listing cards, search filters, calendars, forms, reports, and alerts. Sends user actions to the API and displays the results. | Manages listing and visit state, validates changes, records transactions, calculates commissions, and generates reports and alerts. |
+| Displays ranked recommendations and provides an optional chat assistant on the property exploration page. | Scores and ranks available properties using client preferences and weighted interactions. |
+
+The frontend was developed with assistance from **Claude Sonnet 5.1**. The optional chat assistant calls Groq from the browser. The listing recommendations are computed by the Java backend.
+
+### Directory tree
+
+```text
+propTech/
+├── pom.xml                         Maven dependencies and build configuration
+├── mvnw, mvnw.cmd                  Maven launchers for Unix and Windows
+├── .mvn/wrapper/                   Maven Wrapper configuration
+└── src/
+    ├── main/
+    │   ├── java/co/edu/uniquindio/com/proptech/
+    │   │   ├── ProptechApplication.java
+    │   │   ├── config/             Startup demo data (DataLoader.java)
+    │   │   ├── controllers/        HTTP endpoints
+    │   │   ├── domain/             model/, dtos/, enums/
+    │   │   ├── exceptions/         Domain errors and HTTP error handling
+    │   │   ├── mappers/            Conversions between domain objects and DTOs
+    │   │   ├── repositories/       Repository interfaces and in-memory implementations
+    │   │   ├── services/           Business rules, analytics, and recommendations
+    │   │   ├── structures/         Custom collections, trees, and graphs
+    │   │   └── utils/              Alert scheduling and commission calculations
+    │   └── resources/
+    │       ├── application.properties
+    │       └── static/             Login, role dashboards, and shared JavaScript
+    └── test/java/co/edu/uniquindio/com/proptech/
+        ├── structures/             Collection and graph tests
+        └── utils/                  Commission calculator tests
+```
+
 ## How the backend uses data structures
 
 | Structure | Application |
@@ -38,7 +91,11 @@ These accounts are intended for the local demo.
 | Weighted graphs | Connect clients and properties through interactions and track transitions between geographic areas. |
 | Stacks, queues, and lists | Keep property snapshots for undo, process support requests in arrival order, and store visit and transaction histories. |
 
-Spring MVC controllers expose the REST API, services implement business rules, and repositories read and write the in-memory data. The browser interface is served by the same Spring Boot application.
+### Follow a recommendation through the code
+
+1. When Sofia opens her dashboard, the [client page](src/main/resources/static/client_dashboard.html) requests `GET /recommendations/client/{clientId}` using her demo account ID.
+2. The [recommendation service](src/main/java/co/edu/uniquindio/com/proptech/services/RecommendationService.java) scores available listings against her budget, areas of interest, preferred property type, and minimum bedroom count. It adds weights from her past interactions and a bonus based on clients with similar activity.
+3. The [controller](src/main/java/co/edu/uniquindio/com/proptech/controllers/RecommendationController.java) maps the ranked properties to DTOs. The dashboard displays them under **Recomendaciones** in the order returned by the API.
 
 ## Tests
 
