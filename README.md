@@ -41,14 +41,10 @@ These accounts are intended for the local demo.
 
 ## Team contributions
 
-**Laura Duarte** built Java services and REST endpoints for managing listings, agents, visits, and transactions. She implemented custom collections, including the AVL tree used to find properties within a price range. Her alert rules flag high-demand listings, and her reports show where visits and closings occur. She also led the integration of the role-specific dashboards with the API.
+Laura and Joab built PropTech together, from the Java data structures that hold listings in memory to the dashboards used by clients, agents, and administrators. Clients can discover a property and arrange a visit, agents can manage appointments and close a sale or rental, and administrators can track demand and review changes to listings.
 
-**Joab Suárez** built the Java domain model and in-memory repositories. He implemented the rules that keep listings consistent with transactions: closing a sale marks the property as sold, and closing a rental marks it as rented. He also built the administrative action history, using snapshots to restore earlier property details and checking for later visits or transactions before allowing an undo.
-
-Two workflows illustrate how their contributions fit together:
-
-- **Recommendations and geographic analysis.** Laura implemented the graph and the first recommendation algorithm, which uses weighted client interactions to rank listings. Joab extended this work to find similar properties, identify potential clients for agents, and track how interest shifts between geographic areas.
-- **Visit scheduling.** Laura implemented visit registration, VIP scheduling, and the agent's visit queue interface. Joab added rules for confirming, rescheduling, cancelling, and completing visits, and connected those actions to the agent's calendar.
+- **Laura Camila Duarte Quiceno** built core services and REST endpoints for listings, agents, visits, and transactions, and connected the dashboards to the API. She implemented the AVL tree for price-range searches, the graph and initial algorithm for recommending properties from client interactions, and the scheduling rules for VIP visits. She also developed alerts for high-demand listings and reports on visits and closed deals.
+- **Joab Leandro Suarez Correa** built the domain model and in-memory repositories. He implemented visit rescheduling and the rules that mark a property as sold or rented when a deal closes. He extended the graph-based analysis to find similar listings, identify potential clients for agents, and track shifts in interest between areas. He also built the administrator's undo feature, which checks for later visits or transactions before restoring a property snapshot, and wrote unit tests for the custom collections and commission calculations.
 
 ## Architecture
 
