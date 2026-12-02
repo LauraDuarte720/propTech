@@ -39,6 +39,17 @@ These accounts are intended for the local demo.
 | Reports and alerts | Administrators can compare visits, price ranges, and closings. Alert rules flag patterns such as repeated visits without a closing, frequent price changes, or an overloaded agent. |
 | Geographic analysis | The system tracks how client interest moves between areas and summarizes patterns at the city and zone levels. Agents can also identify potential clients for their assigned listings. |
 
+## Team contributions
+
+**Laura Duarte** implemented the custom collections behind the application, including the AVL tree used for price-range searches. She built the alert rules and reporting services that help agents and administrators spot high demand and track closed deals. She also led the integration of the AI-assisted dashboards with the REST API.
+
+**Joab Suárez** built the Java domain model and the repositories that store it in memory. He implemented request validation and the mappings between API data and domain objects. For administrators, he built an action history that uses property snapshots to undo eligible changes. He also wrote the unit tests for the custom collections and commission calculations.
+
+Two workflows illustrate how their contributions fit together:
+
+- **Recommendations and geographic analysis.** Laura implemented the graph and the first recommendation algorithm, which uses weighted client interactions to rank listings. Joab extended this work to find similar properties, identify potential clients for agents, and track how interest shifts between geographic areas.
+- **Visit scheduling.** Laura implemented visit registration, VIP scheduling, and the agent's visit queue interface. Joab added rules for confirming, rescheduling, cancelling, and completing visits, and connected those actions to the agent's calendar.
+
 ## Architecture
 
 PropTech runs as one Spring Boot application. It serves the browser pages and exposes the REST endpoints they call. Spring MVC controllers handle HTTP requests, services apply the business rules, and repositories access the domain objects and indexes held in memory. Mappers translate between domain objects and the data transfer objects (DTOs) returned as JSON.
