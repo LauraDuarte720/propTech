@@ -41,9 +41,9 @@ These accounts are intended for the local demo.
 
 ## Team contributions
 
-**Laura Duarte** implemented the custom collections behind the application, including the AVL tree used for price-range searches. She built the alert rules and reporting services that help agents and administrators spot high demand and track closed deals. She also led the integration of the AI-assisted dashboards with the REST API.
+**Laura Duarte** built Java services and REST endpoints for managing listings, agents, visits, and transactions. She implemented custom collections, including the AVL tree used to find properties within a price range. Her alert rules flag high-demand listings, and her reports show where visits and closings occur. She also led the integration of the role-specific dashboards with the API.
 
-**Joab Suárez** built the Java domain model and the repositories that store it in memory. He implemented request validation and the mappings between API data and domain objects. For administrators, he built an action history that uses property snapshots to undo eligible changes. He also wrote the unit tests for the custom collections and commission calculations.
+**Joab Suárez** built the Java domain model and in-memory repositories. He implemented the rules that keep listings consistent with transactions: closing a sale marks the property as sold, and closing a rental marks it as rented. He also built the administrative action history, using snapshots to restore earlier property details and checking for later visits or transactions before allowing an undo.
 
 Two workflows illustrate how their contributions fit together:
 
