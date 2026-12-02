@@ -41,10 +41,7 @@ These accounts are intended for the local demo.
 
 ## Team contributions
 
-Laura and Joab built PropTech together, from the Java data structures that hold listings in memory to the dashboards used by clients, agents, and administrators. Clients can discover a property and arrange a visit, agents can manage appointments and close a sale or rental, and administrators can track demand and review changes to listings.
-
-- **Laura Camila Duarte Quiceno** built core services and REST endpoints for listings, agents, visits, and transactions, and connected the dashboards to the API. She implemented the AVL tree for price-range searches, the graph and initial algorithm for recommending properties from client interactions, and the scheduling rules for VIP visits. She also developed alerts for high-demand listings and reports on visits and closed deals.
-- **Joab Leandro Suarez Correa** built the domain model and in-memory repositories. He implemented visit rescheduling and the rules that mark a property as sold or rented when a deal closes. He extended the graph-based analysis to find similar listings, identify potential clients for agents, and track shifts in interest between areas. He also built the administrator's undo feature, which checks for later visits or transactions before restoring a property snapshot, and wrote unit tests for the custom collections and commission calculations.
+PropTech was built jointly by Laura Camila Duarte Quiceno and Joab Leandro Suárez Correa.
 
 ## Architecture
 
